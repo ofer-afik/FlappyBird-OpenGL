@@ -1,17 +1,6 @@
-/*
-### For Debug
-A single macro, defined in the opening of `main.cpp` that
-determines whether to enable debug features or not.
-
-#### Dependent functions/features:
-- `Log()` macro - defined in `log.hpp`. Allows logging of info,
-errors, and warnings to console
-*/
-#define LOG true
-
 // C++ Includes
 #include <memory>
-#include <algorithm>
+#include "core/color.hpp"
 
 // Library Includes
 #include <glad/glad.h>
@@ -20,10 +9,8 @@ errors, and warnings to console
 // Local Includes
 #include "core/log.hpp"
 #include "core/state_machine.hpp"
-#include "core/color.hpp"
 #include "core/globals.hpp"
 #include "core/game_setup.hpp"
-#include "assets/quad_vertices.hpp"
 
 int main()
 {
@@ -48,7 +35,7 @@ int main()
         double dt = glfwGetTime() - currentTime;
         globals::DELTA_TIME = dt;
     }
-    
+
     Log("Rendering loop ended! De-initializing game...", LOG_TYPE::INFO);
 
     // De-initialization

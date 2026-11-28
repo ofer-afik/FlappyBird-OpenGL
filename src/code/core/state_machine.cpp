@@ -1,4 +1,5 @@
 #include "state_machine.hpp"
+#include "core/draw_quad.hpp"
 
 // Playing class
 
@@ -19,5 +20,5 @@ void Playing::Update(double deltaTime)
 
 void Playing::Draw()
 {
-    
+    DrawQuad(glm::vec4(1.0f, 0.0f, 0.0f, 1.0f), glm::vec2(-0.75f, 0.0f), glm::vec2(0.1f, 0.2f));
 }

@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#if LOG
+#if DEBUG
 
     enum class LOG_TYPE
     {
@@ -24,7 +24,7 @@
                 break;
 
                 case LOG_TYPE::ERROR:
-                std::cout << "[ERROR] : Line " << line << " File " << file << " Log: "<< log << '\n';                
+                std::cout << "[ERROR] : Line " << line << " File " << file << " Log: "<< log << '\n';
                 break;
         }
     }

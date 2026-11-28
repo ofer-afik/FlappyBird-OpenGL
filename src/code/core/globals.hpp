@@ -5,6 +5,8 @@
 #include <glm/glm.hpp>
 
 #include "core/state_machine.hpp"
+#include "core/shader.hpp"
+
 
 namespace globals
 {
@@ -14,7 +16,13 @@ namespace globals
     inline std::unique_ptr<GameState> CURRENT_STATE;
 
     extern double DELTA_TIME;
-    inline constexpr double MAX_DELTA_TIME = 0.05; 
+    inline constexpr double MAX_DELTA_TIME = 0.05;
 
     extern glm::vec4 CLEAR_COLOR;
+
+    inline Shader shader{};
+
+    inline unsigned int quadVBO;
+    inline unsigned int quadVAO;
+    inline unsigned int quadEBO;
 }
