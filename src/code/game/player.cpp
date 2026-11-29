@@ -1,9 +1,17 @@
+#include <glad/glad.h>
 #include "player.hpp"
 
-void Player::Update(double deltaTime)
+#include <span>
+
+#include <GLFW/glfw3.h>
+
+#include "core/draw_quad.hpp"
+#include "game/pipes.hpp"
+
+void Player::Update(double deltaTime, GLFWwindow* window, std::span<const Pipe> pipes)
 {
-    UpdatePos(deltaTime);
-    if (CheckCollisionWithPipes())
+    UpdatePos(deltaTime, window);
+    if (CheckCollisionWithPipes(pipes, position))
     {
         alive = false;
     }
@@ -16,15 +24,27 @@ void Player::Draw()
         return;
     }
 
-    
+    DrawQuad(glm::vec4(), position, size);
 }
 
-void Player::UpdatePos(double deltaTime)
+void Player::UpdatePos(double deltaTime, GLFWwindow* window)
 {
-
+    velocity.y += static_cast<float>(gravity * (deltaTime));
+    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+    {
+        velocity.y = impulseY;
+    }
 }
 
-bool Player::CheckCollisionWithPipes()
+bool Player::CheckCollisionWithPipes(std::span<const Pipe> pipes, glm::vec2 position)
 {
+    for (const Pipe& pipe : pipes)
+    {
+        if (false /* Check for collision between the player and the pipe */)
+        {
+            return true;
+        }
+    }
+
     return false;
 }

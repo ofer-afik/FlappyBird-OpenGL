@@ -1,8 +1,10 @@
+#pragma once
+
 #include <glm/glm.hpp>
 
 #include "core/log.hpp"
 
-namespace color
+namespace clr
 {
     enum class COLOR_FORMAT {
         // Standard 0 - 255 int, with 3 values

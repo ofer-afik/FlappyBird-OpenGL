@@ -1,6 +1,9 @@
 #pragma once
 
-#include "game/poles.hpp"
+#include <array>
+
+#include "game/pipes.hpp"
+#include "game/player.hpp"
 
 enum class GAME_STATE
 {
@@ -12,7 +15,7 @@ class GameState
 public:
     virtual ~GameState() = default;
 
-    virtual void Update(double deltaTime) = 0;
+    virtual void Update(double deltaTime, GLFWwindow* window) = 0;
     virtual void Draw() = 0;
 
     int initialScreenWidth;
@@ -25,8 +28,10 @@ public:
     Playing();
     ~Playing();
 
-    void Update(double deltaTime) override;
+    void Update(double deltaTime, GLFWwindow* window) override;
     void Draw() override;
 
-    Pole poles[];
+    Player player;
+
+    std::array<Pipe, 5> pipes;
 };

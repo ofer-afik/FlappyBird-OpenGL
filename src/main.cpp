@@ -27,7 +27,7 @@ int main()
         double currentTime = glfwGetTime();
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        globals::CURRENT_STATE->Update(globals::DELTA_TIME);
+        globals::CURRENT_STATE->Update(globals::DELTA_TIME, window);
         globals::CURRENT_STATE->Draw();
 
         glfwSwapBuffers(window);

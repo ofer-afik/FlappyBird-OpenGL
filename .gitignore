@@ -8,3 +8,5 @@ Makefile
 .zed/
 _deps/
 output.txt
+.cache/
+debug/
