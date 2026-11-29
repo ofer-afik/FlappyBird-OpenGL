@@ -24,7 +24,7 @@ void Player::Draw()
         return;
     }
 
-    DrawQuad(glm::vec4(), position, size);
+    DrawQuad(color, position, size);
 }
 
 void Player::UpdatePos(double deltaTime, GLFWwindow* window)

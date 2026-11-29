@@ -52,9 +52,11 @@ target_sources(Game
     src/code/core/draw_quad.cpp
     src/code/core/shader.cpp
 
+    src/code/game/callbacks.cpp
     src/code/game/globals.cpp
-    src/code/game/state_machine.cpp
+    src/code/game/pipes.cpp
     src/code/game/player.cpp
+    src/code/game/state_machine.cpp
 
     src/assets/quad_vertices.cpp
 )

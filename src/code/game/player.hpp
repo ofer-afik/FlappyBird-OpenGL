@@ -18,7 +18,7 @@ public:
     float impulseY = 0.1;
     float gravity = -0.5f;
 
-    glm::vec4 color;
+    glm::vec4 color = clr::ToUnitRGBA(glm::vec3(245.0f, 180.0f, 0.0f), clr::COLOR_FORMAT::RGB8);
 
     bool alive = true;
 
