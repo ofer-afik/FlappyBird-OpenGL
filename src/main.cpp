@@ -8,7 +8,7 @@
 
 // Local Includes
 #include "core/log.hpp"
-#include "core/state_machine.hpp"
+#include "game/state_machine.hpp"
 #include "core/globals.hpp"
 #include "core/game_setup.hpp"
 

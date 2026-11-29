@@ -11,7 +11,7 @@
         ERROR
     };
 
-    void LogFunc(const char *log, LOG_TYPE type, int line, const char *file)
+    inline void LogFunc(const char *log, LOG_TYPE type, int line, const char *file)
     {
         switch (type)
         {

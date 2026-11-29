@@ -7,6 +7,11 @@
 #include "core/log.hpp"
 #include "assets/quad_vertices.hpp"
 
+void setupCallbacks(GLFWwindow* window)
+{
+
+}
+
 GLFWwindow* setupGLFW()
 {
     // Window set up
@@ -33,6 +38,10 @@ GLFWwindow* setupGLFW()
     glfwSwapInterval(1);
 
     Log("GLFW window created!", LOG_TYPE::INFO);
+
+    setupCallbacks(window);
+    Log("GLFW windows callbacks registered!", LOG_TYPE::INFO);
+
     return window;
 }
 

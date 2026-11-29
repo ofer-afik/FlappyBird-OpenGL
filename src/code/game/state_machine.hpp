@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/poles.hpp"
+
 enum class GAME_STATE
 {
     PLAYING
@@ -25,4 +27,6 @@ public:
 
     void Update(double deltaTime) override;
     void Draw() override;
+
+    Pole poles[];
 };

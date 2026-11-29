@@ -7,4 +7,6 @@ GLFWwindow* setupGLFW();
 
 bool setupGL();
 
+void setupCallbacks(GLFWwindow* window);
+
 GLFWwindow* setupGame();

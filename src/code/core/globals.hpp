@@ -4,7 +4,7 @@
 
 #include <glm/glm.hpp>
 
-#include "core/state_machine.hpp"
+#include "game/state_machine.hpp"
 #include "core/shader.hpp"
 
 

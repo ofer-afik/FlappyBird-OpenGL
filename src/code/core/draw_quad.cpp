@@ -6,7 +6,8 @@
 #include "core/globals.hpp"
 
 void DrawQuad(glm::vec4 color, glm::vec2 pos, glm::vec2 size) {
-  if (!globals::shader.initialized) {
+  if (!globals::shader.initialized)
+  {
     globals::shader = Shader("src/assets/shaders/quad.vert",
                              "src/assets/shaders/quad.frag");
     globals::shader.initialized = true;

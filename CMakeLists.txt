@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(FlappyBird)
 
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
+endif()
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
@@ -32,17 +36,24 @@ find_package(OpenGL REQUIRED)
 
 add_executable(Game)
 
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+  target_compile_definitions(Game
+    PRIVATE
+      DEBUG=1
+  )
+endif()
+
 target_sources(Game
   PRIVATE
     include/include/glad.c
     src/main.cpp
 
     src/code/core/game_setup.cpp
-    src/code/core/state_machine.cpp
     src/code/core/draw_quad.cpp
     src/code/core/shader.cpp
 
     src/code/game/globals.cpp
+    src/code/game/state_machine.cpp
     src/code/game/player.cpp
 
     src/assets/quad_vertices.cpp
@@ -64,9 +75,4 @@ target_link_libraries(Game
 target_compile_options(Game
   PRIVATE
     "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/="
-)
-
-target_compile_definitions(Game
-  PRIVATE
-    DEBUG=TRUE
 )
