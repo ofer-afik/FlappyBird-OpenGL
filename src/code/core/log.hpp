@@ -1,8 +1,9 @@
 #pragma once
 
-#include <iostream>
 
 #if DEBUG
+
+#include <iostream>
 
     enum class LOG_TYPE
     {

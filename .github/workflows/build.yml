@@ -2,61 +2,80 @@ name: Build
 
 on:
   push:
+  release:
+    types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  linux-building:
-    name: Linux
-    runs-on: ubuntu-latest
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            executable: Game
+            binary: build/out/Game
+          - os: windows-latest
+            platform: windows
+            executable: Game.exe
+            binary: build/out/Release/Game.exe
+          - os: macos-latest
+            platform: macos
+            executable: Game
+            binary: build/out/Game
+
+    env:
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+      ARCHIVE: FlappyBird-${{ matrix.platform }}-${{ github.ref_type == 'tag' && github.ref_name || github.sha }}.zip
+
     steps:
-      - name: setup-local-repo
-        uses: actions/checkout@v7          
-
-      - name: build
-        run:  |
-              sudo apt-get update
-              sudo apt-get install -y libgl1-mesa-dev libglu1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libwayland-dev wayland-protocols libxkbcommon-dev extra-cmake-modules
-              cmake -S . -B build
-              cmake --build build
-
-      - name: upload
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./build/out/**/Game
-          archive: false
-
-  windows-building:
-    name: Windows
-    runs-on: windows-latest
-    steps:
-      - name: setup-local-repo
+      - name: Checkout
         uses: actions/checkout@v7
 
-      - name: build
-        run:  |
-              cmake -S . -B build
-              cmake --build build
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev xorg-dev libwayland-dev wayland-protocols libxkbcommon-dev extra-cmake-modules zip
 
-      - name: upload
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Stage executable and assets
+        run: |
+          cmake -E make_directory package/src/assets
+          cmake -E copy "${{ matrix.binary }}" "package/${{ matrix.executable }}"
+          cmake -E copy_directory src/assets/shaders package/src/assets/shaders
+
+      - name: Create ZIP archive (Linux and macOS)
+        if: runner.os != 'Windows'
+        working-directory: package
+        run: zip -r "../${{ env.ARCHIVE }}" "${{ matrix.executable }}" src/assets/shaders
+
+      - name: Create ZIP archive (Windows)
+        if: runner.os == 'Windows'
+        working-directory: package
+        run: Compress-Archive -Path "${{ matrix.executable }}", src -DestinationPath "../${{ env.ARCHIVE }}"
+
+      - name: Upload release package
         uses: actions/upload-artifact@v7
         with:
-          path: ./build/out/**/Game.exe
-          archive: false
-  
-  macos-building:
-    name: MacOS
-    runs-on: macos-latest
-    steps:
-      - name: setup-local-repo
-        uses: actions/checkout@v7
+          name: FlappyBird-${{ matrix.platform }}-${{ env.VERSION }}
+          path: ${{ env.ARCHIVE }}
+          if-no-files-found: error
+          retention-days: 30
 
-      - name: build
-        run:  |
-              cmake -S . -B build
-              cmake --build build
-
-      - name: upload
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./build/out/**/Game
-          archive: false
+      - name: Attach package to GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ env.ARCHIVE }}" --clobber

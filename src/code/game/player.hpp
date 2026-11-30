@@ -13,10 +13,10 @@ public:
 
     glm::vec2 size = glm::vec2(0.1f, 0.2f);
 
-    glm::vec2 position = glm::vec2(-0.1f, 0.0f);
-    glm::vec2 velocity = glm::vec2(0.3f, 0.0f);
-    float impulseY = 0.1;
-    float gravity = -0.5f;
+    glm::vec2 position = glm::vec2(-0.7f, 0.0f);
+    glm::vec2 velocity = glm::vec2(0.0f, 0.0f);
+    float impulseY = 3.5f;
+    float gravity = -15.0f;
 
     glm::vec4 color = clr::ToUnitRGBA(glm::vec3(245.0f, 180.0f, 0.0f), clr::COLOR_FORMAT::RGB8);
 

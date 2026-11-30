@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-project(FlappyBird)
+cmake_policy(SET CMP0091 NEW)
+project(FlappyBird LANGUAGES C CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
@@ -9,6 +10,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/out)
+
+if(MSVC)
+  set(USE_MSVC_RUNTIME_LIBRARY_DLL OFF CACHE BOOL "" FORCE)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 if (DEFINED ENV{GITHUB_ACTIONS})
   include(FetchContent)
@@ -74,7 +80,14 @@ target_link_libraries(Game
     glfw
 )
 
-target_compile_options(Game
-  PRIVATE
-    "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/="
-)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  target_link_options(Game PRIVATE -static-libgcc -static-libstdc++)
+endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang"
+              AND NOT CMAKE_CXX_SIMULATE_ID
+              STREQUAL "MSVC")
+  target_compile_options(Game
+    PRIVATE
+      "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=")
+endif()

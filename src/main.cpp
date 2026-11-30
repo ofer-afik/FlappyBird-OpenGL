@@ -1,6 +1,5 @@
 // C++ Includes
 #include <memory>
-#include "core/color.hpp"
 
 // Library Includes
 #include <glad/glad.h>

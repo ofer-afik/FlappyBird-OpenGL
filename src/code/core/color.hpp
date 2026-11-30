@@ -32,6 +32,8 @@ namespace clr
                 Log("Attempting to convert incompatible color formats, returning 0 vector!", LOG_TYPE::WARNING);
                 return glm::vec4(0.0f);
         };
+        Log("Error converting color format, returning 0 vector!", LOG_TYPE::WARNING);
+        return glm::vec4(0.0f);
     }
 
     constexpr glm::vec4 ToUnitRGBA(glm::vec3 color, COLOR_FORMAT format)
@@ -49,6 +51,8 @@ namespace clr
                 Log("Attempting to convert incompatible color formats, returning 0 vector!", LOG_TYPE::WARNING);
                 return glm::vec4(0.0f);
         }
+        Log("Error converting color format, returning 0 vector!", LOG_TYPE::WARNING);
+        return glm::vec4(0.0f);
     }
 
     constexpr glm::vec3 ToUnitRGB(glm::vec4 color, COLOR_FORMAT format)
@@ -66,6 +70,8 @@ namespace clr
                 Log("Attempting to convert incompatible color formats, returning 0 vector!", LOG_TYPE::WARNING);
                 return glm::vec3(0.0f);
         }
+        Log("Error converting color format, returning 0 vector!", LOG_TYPE::WARNING);
+        return glm::vec3(0.0f);
     }
 
     constexpr glm::vec3 ToUnitRGB(glm::vec3 color, COLOR_FORMAT format)
@@ -83,5 +89,7 @@ namespace clr
                 Log("Attempting to convert incompatible color formats, returning 0 vector!", LOG_TYPE::WARNING);
                 return glm::vec3(0.0f);
         }
+        Log("Error converting color format, returning 0 vector!", LOG_TYPE::WARNING);
+        return glm::vec3(0.0f);
     }
 }

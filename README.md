@@ -13,19 +13,6 @@ I hope to add textures, an actual player, a pipe generating algorithm, and some 
 
 ## Running
 
-You can find the builds [here!](https://github.com/ofer-afik/FlappyBird-OpenGL/releases/tag/v0.1.0)
+Download the ZIP for your operating system from the [v0.1.0 release](https://github.com/ofer-afik/FlappyBird-OpenGL/releases/tag/v0.1.0), then extract the complete archive. Each archive contains the game executable and its shader files in the directory structure the game expects. Run the executable from the extracted directory.
 
-**Note for Windows and MacOS - I haven't had a chance to test these builds! If you find an error, you're more than welcome to share it, and I'll do my best to solve it.*
-
-### Windows
-Download and run the .exe! If your OS tells you that it is blocked because of security issues, try clicking the "More Info" link, and that should reveal a "Run Anyways" button.
-
-**Note: see earlier*
-
-### MacOS
-Run the executable. You might need to enable "Executable as program" - in the file browser, right click the file, and you should have a submenu in which you can enable it.
-
-**Note: see earlier*
-
-### Linux
-Run the executable. You might need to enable "Executable as program" - in the file browser, right click the file, and you should have a submenu called "Properties" in which you can enable it.
+GLFW is statically linked, and Windows builds include the static C++ runtime. Linux builds include the GNU C++ runtime. OpenGL drivers and operating-system graphics libraries are provided by the host system and are not bundled.

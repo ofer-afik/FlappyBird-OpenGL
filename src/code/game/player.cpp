@@ -34,6 +34,7 @@ void Player::UpdatePos(double deltaTime, GLFWwindow* window)
     {
         velocity.y = impulseY;
     }
+    position += velocity * static_cast<float>(deltaTime);
 }
 
 bool Player::CheckCollisionWithPipes(std::span<const Pipe> pipes, glm::vec2 position)
