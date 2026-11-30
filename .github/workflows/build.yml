@@ -28,9 +28,12 @@ jobs:
             executable: Game
             binary: build/out/Game
 
+<<<<<<< HEAD
     env:
       VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
 
+=======
+>>>>>>> da02688 (Fix double zipping)
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -56,7 +59,11 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
+<<<<<<< HEAD
           name: FlappyBird-${{ matrix.platform }}-${{ env.VERSION }}
+=======
+          name: FlappyBird-${{ matrix.platform }}
+>>>>>>> da02688 (Fix double zipping)
           path: package/
           if-no-files-found: error
           retention-days: 30
