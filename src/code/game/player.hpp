@@ -11,9 +11,9 @@ public:
     void Update(double deltaTime, GLFWwindow* window, std::span<const Pipe> pipes);
     void Draw();
 
-    glm::vec2 size = glm::vec2(0.1f, 0.2f);
+    glm::vec2 size = glm::vec2(0.075f, 0.15f);
 
-    glm::vec2 position = glm::vec2(-0.7f, 0.0f);
+    glm::vec2 position = glm::vec2(-0.85f, 0.0f);
     glm::vec2 velocity = glm::vec2(0.0f, 0.0f);
     float impulseY = 3.5f;
     float gravity = -15.0f;
