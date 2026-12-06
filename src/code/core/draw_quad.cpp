@@ -18,7 +18,7 @@ void DrawQuad(glm::vec4 color, glm::vec2 pos, glm::vec2 size) {
 
   glm::mat3 model = glm::mat3(1.0f);
   model = glm::translate(model, pos);
-  model = glm::scale(model, size);
+  model = glm::scale(model, size * 0.5f);
   globals::shader.Set("model", model);
 
   glBindVertexArray(globals::quadVAO);

@@ -11,8 +11,8 @@
 void Player::Update(double deltaTime, GLFWwindow* window, std::span<const Pipe> pipes)
 {
     UpdatePos(deltaTime, window);
-    if (CheckCollisionWithPipes(pipes, position))
-    {
+    if (CheckCollisionWithPipes(pipes, position) || position.y + size.y / 2.0f < -1.0f || position.y - size.y / 2.0f > 1.0f)
+      {
         alive = false;
     }
 }
@@ -29,23 +29,34 @@ void Player::Draw()
 
 void Player::UpdatePos(double deltaTime, GLFWwindow* window)
 {
-    velocity.y += static_cast<float>(gravity * (deltaTime));
+    velocity += static_cast<float>(gravity * (deltaTime));
     if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
     {
-        velocity.y = impulseY;
+        velocity = impulseY;
     }
-    position += velocity * static_cast<float>(deltaTime);
+    position.y += velocity * static_cast<float>(deltaTime);
 }
 
 bool Player::CheckCollisionWithPipes(std::span<const Pipe> pipes, glm::vec2 position)
 {
     for (const Pipe& pipe : pipes)
     {
-        if (false /* Check for collision between the player and the pipe */)
+        float playerEdgeLeft = position.x - size.x / 2.0f + 0.02f;
+        float playerEdgeRight = position.x + size.x / 2.0f - 0.02f;
+
+        float pipeEdgeLeft = pipe.posX - pipe.width / 2.0f;
+        float pipeEdgeRight = pipe.posX + pipe.width / 2.0f;
+
+        if (playerEdgeLeft < pipeEdgeRight && playerEdgeRight > pipeEdgeLeft)
         {
-            return true;
+            float playerEdgeTop = position.y + size.y / 2.0f - 0.02f;
+            float playerEdgeBottom = position.y - size.y / 2.0f + 0.02f;
+
+            if (playerEdgeTop > pipe.posY[0] || playerEdgeBottom < pipe.posY[1])
+            {
+                return true;
+            }
         }
     }
-
     return false;
 }

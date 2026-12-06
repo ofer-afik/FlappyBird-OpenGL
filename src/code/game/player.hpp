@@ -11,11 +11,11 @@ public:
     void Update(double deltaTime, GLFWwindow* window, std::span<const Pipe> pipes);
     void Draw();
 
-    glm::vec2 size = glm::vec2(0.075f, 0.15f);
+    glm::vec2 size = glm::vec2(0.1f, 0.2f);
+    glm::vec2 position = glm::vec2(-0.9f, 0.0f);
 
-    glm::vec2 position = glm::vec2(-0.85f, 0.0f);
-    glm::vec2 velocity = glm::vec2(0.0f, 0.0f);
-    float impulseY = 3.5f;
+    float velocity = 0.0f;
+    float impulseY = 2.5f;
     float gravity = -15.0f;
 
     glm::vec4 color = clr::ToUnitRGBA(glm::vec3(245.0f, 180.0f, 0.0f), clr::COLOR_FORMAT::RGB8);
