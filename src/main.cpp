@@ -17,6 +17,10 @@ int main()
 
     GLFWwindow *window = setupGame();
 
+    #if DEBUG
+    if (!window) return -1;
+    #endif
+
     globals::CURRENT_STATE = std::make_unique<Playing>();
 
     Log("Render loop beginning...", LOG_TYPE::INFO);
