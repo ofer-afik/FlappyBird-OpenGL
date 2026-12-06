@@ -80,7 +80,7 @@ void setupBuffers()
 GLFWwindow* setupGame()
 {
     GLFWwindow *window = setupGLFW();
-    if (!setupGL() || !window)
+    if (!window || !setupGL())
     {
         Log("Failed to set up game!", LOG_TYPE::ERROR);
         return nullptr;

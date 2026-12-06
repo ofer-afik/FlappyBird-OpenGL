@@ -2,8 +2,6 @@ name: Build
 
 on:
   push:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -11,11 +9,14 @@ permissions:
 
 jobs:
   linux:
-    name: Linux
+    name: Linux (${{ matrix.configuration }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        configuration: [Release, Debug]
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
-      ARCHIVE_NAME: FlappyBird-linux.zip
+      ARCHIVE_NAME: FlappyBird-linux-${{ matrix.configuration }}.zip
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,10 +27,10 @@ jobs:
           sudo apt-get install -y libgl1-mesa-dev xorg-dev libwayland-dev wayland-protocols libxkbcommon-dev extra-cmake-modules zip
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config ${{ matrix.configuration }} --parallel
 
       - name: Stage executable and assets
         run: |
@@ -40,7 +41,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: FlappyBird-linux
+          name: FlappyBird-linux-${{ matrix.configuration }}
           path: package/
           if-no-files-found: error
           retention-days: 30
@@ -57,31 +58,34 @@ jobs:
         run: gh release upload "$RELEASE_TAG" "package/$ARCHIVE_NAME" --clobber
 
   windows:
-    name: Windows
+    name: Windows (${{ matrix.configuration }})
     runs-on: windows-latest
+    strategy:
+      matrix:
+        configuration: [Release, Debug]
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
-      ARCHIVE_NAME: FlappyBird-windows.zip
+      ARCHIVE_NAME: FlappyBird-windows-${{ matrix.configuration }}.zip
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config ${{ matrix.configuration }} --parallel
 
       - name: Stage executable and assets
         run: |
           cmake -E make_directory package/src/assets
-          cmake -E copy build/out/Release/Game.exe package/Game.exe
+          cmake -E copy build/out/${{ matrix.configuration }}/Game.exe package/Game.exe
           cmake -E copy_directory src/assets/shaders package/src/assets/shaders
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: FlappyBird-windows
+          name: FlappyBird-windows-${{ matrix.configuration }}
           path: package/
           if-no-files-found: error
           retention-days: 30
@@ -98,20 +102,23 @@ jobs:
         run: gh release upload "$env:RELEASE_TAG" "package/$env:ARCHIVE_NAME" --clobber
 
   macos:
-    name: macOS
+    name: macOS (${{ matrix.configuration }})
     runs-on: macos-latest
+    strategy:
+      matrix:
+        configuration: [Release, Debug]
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
-      ARCHIVE_NAME: FlappyBird-macos.zip
+      ARCHIVE_NAME: FlappyBird-macos-${{ matrix.configuration }}.zip
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config ${{ matrix.configuration }} --parallel
 
       - name: Stage executable and assets
         run: |
@@ -122,7 +129,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: FlappyBird-macos
+          name: FlappyBird-macos-${{ matrix.configuration }}
           path: package/
           if-no-files-found: error
           retention-days: 30
