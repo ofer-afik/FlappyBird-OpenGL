@@ -11,8 +11,12 @@
 void Player::Update(double deltaTime, GLFWwindow* window, std::span<const Pipe> pipes)
 {
     UpdatePos(deltaTime, window);
-    if (CheckCollisionWithPipes(pipes, position) || position.y + size.y / 2.0f < -1.0f || position.y - size.y / 2.0f > 1.0f)
-      {
+    if  (
+        CheckCollisionWithPipes(pipes, position)    ||
+        position.y + size.y / 2.0f < -1.0f          ||
+        position.y - size.y / 2.0f > 1.0f
+        )
+    {
         alive = false;
     }
 }

@@ -50,7 +50,7 @@ void Playing::Update(double deltaTime, GLFWwindow* window)
 
     if (player.alive == false)
     {
-        globals::CURRENT_STATE = std::make_unique<Playing>();
+        globals::CURRENT_STATE = std::make_unique<Delay>(1.5f, GAME_STATE::DELAY);
     }
 }
 
@@ -61,4 +61,25 @@ void Playing::Draw()
     {
         pipe.Draw();
     }
+}
+
+// Delay state
+
+Delay::Delay(float p_secondsToDelay, GAME_STATE p_nextState)
+{
+    delaySeconds = p_secondsToDelay;
+    nextState = p_nextState;
+}
+
+void Delay::Update(double deltaTime, GLFWwindow *window)
+{
+    if (timeSinceStateStart() >= delaySeconds)
+    {
+        globals::CURRENT_STATE = std::make_unique<Playing>();
+    }
+}
+
+void Delay::Draw()
+{
+
 }

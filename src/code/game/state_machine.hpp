@@ -7,7 +7,8 @@
 
 enum class GAME_STATE
 {
-    PLAYING
+    PLAYING,
+    DELAY
 };
 
 class GameState
@@ -44,4 +45,16 @@ public:
         Pipe(this->timeSinceStateStart(), true, 0.0f),
         Pipe(this->timeSinceStateStart(), true, 1.0f)
     };
+};
+
+class Delay : public GameState
+{
+public:
+    Delay(float p_secondsToDelay, GAME_STATE p_nextState);
+
+    void Update(double deltaTime, GLFWwindow* window) override;
+    void Draw() override;
+
+    float delaySeconds;
+    GAME_STATE nextState;
 };

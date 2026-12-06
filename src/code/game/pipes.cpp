@@ -36,17 +36,53 @@ void Pipe::Draw()
 {
     if (!active) return;
 
-    float topPipeLength = 1.0f - posY[0];
-    glm::vec2 topDrawPos;
-    topDrawPos.x = posX;
-    topDrawPos.y = 1.0f - (topPipeLength / 2.0f);
-    glm::vec2 topDrawSize = glm::vec2(width, topPipeLength);
-    DrawQuad(color, topDrawPos, topDrawSize);
+    if (posY[0] >= 0.9f)
+    {
+        float topPipeLength = 1.0f - posY[0];
+        glm::vec2 topDrawPos;
+        topDrawPos.x = posX;
+        topDrawPos.y = 1.0f - (topPipeLength / 2.0f);
+        glm::vec2 topDrawSize = glm::vec2(width, topPipeLength);
+        DrawQuad(color, topDrawPos, topDrawSize);
+    }
+    else
+    {
+        float topPipeLength = 1.0f - posY[0];
+        glm::vec2 topDrawPos;
+        topDrawPos.x = posX;
+        topDrawPos.y = 1.0f - (topPipeLength / 2.0f);
+        glm::vec2 topDrawSize = glm::vec2(width - 0.02f, topPipeLength);
+        DrawQuad(color, topDrawPos, topDrawSize);
 
-    float bottomPipeLength = posY[1] + 1.0f;
-    glm::vec2 bottomDrawPos;
-    bottomDrawPos.x = posX;
-    bottomDrawPos.y = (bottomPipeLength / 2.0f) - 1.0f;
-    glm::vec2 bottomDrawSize = glm::vec2(width, bottomPipeLength);
-    DrawQuad(color, bottomDrawPos, bottomDrawSize);
+        glm::vec2 topDrawEdgePos;
+        topDrawEdgePos.x = posX;
+        topDrawEdgePos.y = posY[0] - 0.05f;
+        glm::vec2 topDrawEdgeSize = glm::vec2(width, 0.1f);
+        DrawQuad(color, topDrawEdgePos, topDrawEdgeSize);
+    }
+
+    if (posY[0] <= -0.9f)
+    {
+        float bottomPipeLength = posY[1] + 1.0f;
+        glm::vec2 bottomDrawPos;
+        bottomDrawPos.x = posX;
+        bottomDrawPos.y = (bottomPipeLength / 2.0f) - 1.0f;
+        glm::vec2 bottomDrawSize = glm::vec2(width, bottomPipeLength);
+        DrawQuad(color, bottomDrawPos, bottomDrawSize);
+    }
+    else
+    {
+        float bottomPipeLength = posY[1] + 1.0f;
+        glm::vec2 bottomDrawPos;
+        bottomDrawPos.x = posX;
+        bottomDrawPos.y = (bottomPipeLength / 2.0f) - 1.0f;
+        glm::vec2 bottomDrawSize = glm::vec2(width - 0.02f, bottomPipeLength);
+        DrawQuad(color, bottomDrawPos, bottomDrawSize);
+
+        glm::vec2 bottomDrawEdgePos;
+        bottomDrawEdgePos.x = posX;
+        bottomDrawEdgePos.y = posY[1] + 0.05f;
+        glm::vec2 bottomDrawEdgeSize = glm::vec2(width, 0.1f);
+        DrawQuad(color, bottomDrawEdgePos, bottomDrawEdgeSize);
+    }
 }
