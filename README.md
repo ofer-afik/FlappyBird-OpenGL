@@ -23,9 +23,22 @@ Use the spacebar to jump. For now, the game is endless, and there is no scoring 
 I added most of what I wanted, though I didn't add textures. I am not planning to continue working on this, even though it's not very polished. This project was never planned to be the most polished of games :) , just a learning excersize.
 
 ## Running
-Download the ZIP for your operating system from the [v0.3.0 release](https://github.com/ofer-afik/FlappyBird-OpenGL/releases/tag/v0.3.0), then extract the complete archive. Each archive contains the game executable and its assets (_such as shader files_), and in the directory structure the game expects. Run the executable from the extracted directory.
+Download the ZIP for your operating system from the [v0.3.0 release](https://github.com/ofer-afik/FlappyBird-OpenGL/releases/tag/v0.3.0), then extract the complete archive. Each archive contains the game executable and its assets (*such as shader files*), and in the directory structure the game expects. Run the executable from the extracted directory.
 
 GLFW is statically linked, and Windows builds include the static C++ runtime. Linux builds include the GNU C++ runtime. OpenGL drivers and operating-system graphics libraries should be provided by the host system and are not bundled.
 
+### MacOS / Windows
+Usually, these OSs block unsigned apps. To bypass that:
+
+**Windows:**
+- Usually windows will open a "can't run this executable" dialog.
+- So you need to press the "more info" link.
+- Then, press the "run anyway" button.
+
+**MacOS:**
+- Go to the system settings, then:
+- Privacy and Security >>
+- Under the Security banner, change "Allow applications from..." to allow external sources/websites.
+
 ## Platform Compatibity
-It is tested for linux, partially tested for windows. It should work for all three platforms.
+It is tested for linux, partially tested for windows. It *should* work for all three platforms.
